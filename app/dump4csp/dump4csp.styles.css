@@ -1,0 +1,192 @@
+/*
+	Structure and layout.
+
+	Every rule has a CSS specificity of (0,1,0) from the one explicit ".dump4csp" root
+	class. Every other part of the selector(s) is wrapped in :where() so that it adds no
+	additional specificity to the rules. This allows the dump to be more specific than
+	element selectors in the host page (ex, "th {}") while still allowing easy overrides
+	with one more selector segment (ex, ".dump4csp th {}").
+*/
+.dump4csp {
+	box-sizing: border-box ;
+	font-family: var( --dump4csp-font-family, monospace ) ;
+	font-size: var( --dump4csp-font-size, 100% ) ;
+	font-weight: var( --dump4csp-font-weight, normal ) ;
+	line-height: 1.25 ;
+	margin-block: 1rem ;
+}
+.dump4csp :where( *, *:before, *:after ) {
+	box-sizing: border-box ;
+	font-family: inherit ;
+	font-size: inherit ;
+	font-weight: inherit ;
+	line-height: inherit ;
+}
+
+.dump4csp :where( details ) {
+	width: fit-content ;
+}
+.dump4csp :where( summary ) {
+	background-color: var( --dump4csp-summary-background ) ;
+	border: 2px solid var( --dump4csp-border ) ;
+	color: var( --dump4csp-summary-text ) ;
+	cursor: pointer ;
+	display: list-item ;
+	font-weight: bold ;
+	padding: 6px 8px ;
+	user-select: none ;
+	white-space: nowrap ;
+}
+/* Hide the bottom border on the summary when the child table is empty. */
+.dump4csp :where( details[open]:has( thead, tbody ) > summary ) {
+	border-bottom-width: 0 ;
+}
+
+.dump4csp :where( table ) {
+	border-collapse: collapse ;
+	border: 2px solid var( --dump4csp-border ) ;
+	width: 100% ;
+}
+.dump4csp :where( th ) {
+	background-color: var( --dump4csp-header-background ) ;
+	border: 2px solid var( --dump4csp-border ) ;
+	color: var( --dump4csp-header-text ) ;
+	padding: 6px 8px ;
+	text-align: left ;
+	vertical-align: top ;
+	white-space: nowrap ;
+}
+.dump4csp :where( th:first-child ) {
+	width: 1% ;
+}
+.dump4csp :where( td ) {
+	background-color: var( --dump4csp-data-background ) ;
+	border: 2px solid var( --dump4csp-border ) ;
+	color: var( --dump4csp-data-text ) ;
+	padding: 6px 8px ;
+	text-align: left ;
+	vertical-align: top ;
+}
+
+.dump4csp :where( .dump4csp_meta ) {
+	font-style: italic ;
+	opacity: 0.6 ;
+}
+
+/*
+	Theme variables.
+
+	These selectors don't have to be anchored to the root ".dump4csp" class since they are
+	intended to have a lower specificity such that they can be overridden by the host
+	page. Plus, the root class never defines these, so there's no specificity conflict
+	internally to the dump.
+*/
+:where( .dump4csp_array ) {
+	--dump4csp-border: #006600 ;
+	--dump4csp-summary-background: #009900 ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #ccffcc ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_binary ) {
+	--dump4csp-border: #eebb00 ;
+	--dump4csp-summary-background: #ffcc44 ;
+	--dump4csp-summary-text: #ffffff ;
+	/*
+	--dump4csp-header-background: ?? ;
+	--dump4csp-header-text: ?? ;
+	*/
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_component ) {
+	--dump4csp-border: #ff0000 ;
+	--dump4csp-summary-background: #ff4444 ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #ffd4d4 ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_error ) {
+	--dump4csp-border: #880000 ;
+	--dump4csp-summary-background: #aa2222 ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #f5d0d0 ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_function ) {
+	--dump4csp-border: #aa4400 ;
+	--dump4csp-summary-background: #cc6600 ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #ffd6af ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_object ) {
+	--dump4csp-border: #131313 ;
+	--dump4csp-summary-background: #333333 ;
+	--dump4csp-summary-text: #fafafa ;
+	--dump4csp-header-background: #eaeaea ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_query ) {
+	--dump4csp-border: #884488 ;
+	--dump4csp-summary-background: #aa66aa ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #ffddff ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_set ) {
+	--dump4csp-border: #cc6600 ;
+	--dump4csp-summary-background: #ff8c1a ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #ffe1c4 ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_struct ) {
+	--dump4csp-border: #0000cc ;
+	--dump4csp-summary-background: #4444cc ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #ccddff ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+:where( .dump4csp_xml ) {
+	--dump4csp-border: #888888 ;
+	--dump4csp-summary-background: #aaaaaa ;
+	--dump4csp-summary-text: #ffffff ;
+	--dump4csp-header-background: #dddddd ;
+	--dump4csp-header-text: #000000 ;
+	--dump4csp-data-background: #ffffff ;
+	--dump4csp-data-text: #000000 ;
+}
+/*
+	Nested theme overrides - since we're using :where() for zero selectivity, we have
+	to put these after the single-selectors or they will not get priority.
+*/
+:where( .dump4csp_error .dump4csp_array ),
+:where( .dump4csp_error .dump4csp_struct ),
+:where( .dump4csp_function .dump4csp_struct ),
+:where( .dump4csp_xml .dump4csp_array ),
+:where( .dump4csp_xml .dump4csp_struct ) {
+	--dump4csp-border: inherit ;
+	--dump4csp-summary-background: inherit ;
+	--dump4csp-summary-text: inherit ;
+	--dump4csp-header-background: inherit ;
+	--dump4csp-header-text: inherit ;
+	--dump4csp-data-background: inherit ;
+	--dump4csp-data-text: inherit ;
+}

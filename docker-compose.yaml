@@ -1,0 +1,15 @@
+name: "dump4csp"
+
+services:
+
+  cfml:
+    build:
+      context: "."
+      dockerfile: "Dockerfile"
+    ports:
+      - "80:8080"
+      - "443:8443" # SSL certificate provided via server.json
+    volumes:
+      - "./app:/app"
+    healthcheck:
+      test: "echo hello"
