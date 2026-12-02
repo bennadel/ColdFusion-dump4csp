@@ -14,6 +14,8 @@ The API for the `dump4csp.cfm` custom tag is _inspired_ by the `CFDump` tag, but
 
 * **`var`** - type: "any" - The value being dumped to the response.
 
+* **`label`** - type: "string", default: "" - Optional label rendered above the dump output as a `<figcaption>`.
+
 * **`applyLimits`** - type: "boolean", default: true - Determines if the following "max" attributes are applied to the rendering. This does _not change_ the `maxDepth` safe-guard as said guard is always needed to prevent infinite recursion.
 
 * **`maxDepth`** - type: "numeric", default: 10 - Limits the number of recursive levels to walk down in the data structure.
@@ -40,7 +42,7 @@ The API for the `dump4csp.cfm` custom tag is _inspired_ by the `CFDump` tag, but
 
 * **`includeCss`** - type: "boolean", default: true - Determines if the style element is output in the top-level rendering. When recursing through the data structure, the style is only ever emitted on the first render; or, not at all if overridden by the calling context.
 
-* **`cssClass`** - type: "string", default: "" - Custom CSS class to add the output wrapper of the dump. This makes it easier to override render styles.
+* **`cssClass`** - type: "string", default: "" - Custom CSS class to add to the output wrapper of the dump. This makes it easier to override the theme variables for a specific dump.
 
 
 ## CFScript Function Wrapper
@@ -75,25 +77,94 @@ One of the main gripes that I have with Adobe's `CFDump` tag - other than it bei
 
 `.dump4csp`
 
-And then applying all styling via the `:where()` pseudo-selector. This leaves every single CSS selector at a specificity of `(0,1,0)`, which you can easily override without the use of the `!important` flag (a huge anti-pattern).
+The styling is split into two tiers:
 
-You can also pass-in the `cssClass` attribute to add a custom CSS class hook to the `.dump4csp` root element. This let's your site's CSS define overrides without having to worry that the `dump4csp` `<style>` tag is output lower in the page.
+* **Theme** - the fonts and colors. These are all driven by CSS custom properties, defined at zero specificity (via `:where()`), so that your CSS can override them without the use of the `!important` flag (a huge anti-pattern).
 
-The font and access colors are all driven by CSS custom properties. Which you can override as you see fit. The font "variables" are defined on the root `.dump4csp` block:
+* **Structure** - the layout, padding, border widths, etc. Every structural selector has a specificity of `(0,1,0)`, anchored to the `.dump4csp` wrapper. The structural styles are _not_ intended to be overridden.
+
+You can also pass-in the `cssClass` attribute to add a custom CSS class hook to the `.dump4csp` root element. This lets your site's CSS set theme variables for a specific dump without having to worry that the `dump4csp` `<style>` tag is output lower in the page.
+
+Every "variable" is defined on the root `.dump4csp` class, so overrides must target `.dump4csp` or your `cssClass`.
+
+The global "variables" are:
 
 * `--dump4csp-font-family`
 * `--dump4csp-font-size`
 * `--dump4csp-font-weight`
+* `--dump4csp-label-background`
+* `--dump4csp-label-text`
 
-And the accent color "variables" are all defined on per-type blocks (ex, `.dump4csp_array`, `.dump4csp_array`):
+And the accent color "variables" are "type" based:
 
-* `--dump4csp-border`
-* `--dump4csp-data-background`
-* `--dump4csp-data-text`
-* `--dump4csp-header-background`
-* `--dump4csp-header-text`
-* `--dump4csp-summary-background`
-* `--dump4csp-summary-text`
+* `--dump4csp-array-border`
+* `--dump4csp-array-summary-background`
+* `--dump4csp-array-summary-text`
+* `--dump4csp-array-header-background`
+* `--dump4csp-array-header-text`
+* `--dump4csp-array-data-background`
+* `--dump4csp-array-data-text`
+* `--dump4csp-binary-border`
+* `--dump4csp-binary-summary-background`
+* `--dump4csp-binary-summary-text`
+* `--dump4csp-binary-data-background`
+* `--dump4csp-binary-data-text`
+* `--dump4csp-component-border`
+* `--dump4csp-component-summary-background`
+* `--dump4csp-component-summary-text`
+* `--dump4csp-component-header-background`
+* `--dump4csp-component-header-text`
+* `--dump4csp-component-data-background`
+* `--dump4csp-component-data-text`
+* `--dump4csp-error-border`
+* `--dump4csp-error-summary-background`
+* `--dump4csp-error-summary-text`
+* `--dump4csp-error-header-background`
+* `--dump4csp-error-header-text`
+* `--dump4csp-error-data-background`
+* `--dump4csp-error-data-text`
+* `--dump4csp-function-border`
+* `--dump4csp-function-summary-background`
+* `--dump4csp-function-summary-text`
+* `--dump4csp-function-header-background`
+* `--dump4csp-function-header-text`
+* `--dump4csp-function-data-background`
+* `--dump4csp-function-data-text`
+* `--dump4csp-object-border`
+* `--dump4csp-object-summary-background`
+* `--dump4csp-object-summary-text`
+* `--dump4csp-object-header-background`
+* `--dump4csp-object-header-text`
+* `--dump4csp-object-data-background`
+* `--dump4csp-object-data-text`
+* `--dump4csp-query-border`
+* `--dump4csp-query-summary-background`
+* `--dump4csp-query-summary-text`
+* `--dump4csp-query-header-background`
+* `--dump4csp-query-header-text`
+* `--dump4csp-query-data-background`
+* `--dump4csp-query-data-text`
+* `--dump4csp-set-border`
+* `--dump4csp-set-summary-background`
+* `--dump4csp-set-summary-text`
+* `--dump4csp-set-header-background`
+* `--dump4csp-set-header-text`
+* `--dump4csp-set-data-background`
+* `--dump4csp-set-data-text`
+* `--dump4csp-struct-border`
+* `--dump4csp-struct-summary-background`
+* `--dump4csp-struct-summary-text`
+* `--dump4csp-struct-header-background`
+* `--dump4csp-struct-header-text`
+* `--dump4csp-struct-data-background`
+* `--dump4csp-struct-data-text`
+* `--dump4csp-xml-border`
+* `--dump4csp-xml-summary-background`
+* `--dump4csp-xml-summary-text`
+* `--dump4csp-xml-header-background`
+* `--dump4csp-xml-header-text`
+* `--dump4csp-xml-data-background`
+* `--dump4csp-xml-data-text`
 
 
 ## Developing Locally With Docker

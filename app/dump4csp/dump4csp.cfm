@@ -10,6 +10,8 @@
 
 	// The value that we're dumping-out to the response.
 	param name="attributes.var" type="any" default=dumpID;
+	// The optional label to place at the top.
+	param name="attributes.label" type="string" default="";
 	// Determine if the following "max" attributes are applied to the rendering. But, this
 	// does NOT CHANGE the maxDepth safe-guard as said guard is always needed to prevent
 	// infinite recursion.

@@ -9,11 +9,17 @@
 			</style>
 		</cfif>
 
-		<div class="dump4csp #e4a( context.cssClass )#">
+		<figure class="dump4csp #e4a( context.cssClass )#">
+			<cfif context.label.len()>
+				<figcaption>
+					#e( context.label )#
+				</figcaption>
+			</cfif>
+
 			<div data-depth="#context.$$depth#" data-type="#renderType#">
 				<cfinclude template="./renderers/#renderType#.cfm" />
 			</div>
-		</div>
+		</figure>
 
 	<!--- Nested node rendering is slimmer. --->
 	<cfelse>

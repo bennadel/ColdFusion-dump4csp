@@ -16,6 +16,7 @@
 		"xml",
 		"java",
 		"infinite",
+		"label",
 	];
 
 	// If we're including all examples, default the disclosure widgets to closes. If we're
