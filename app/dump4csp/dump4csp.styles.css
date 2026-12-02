@@ -95,6 +95,7 @@
 	background-color: var( --_data-background ) ;
 	border: 2px solid var( --_border ) ;
 	color: var( --_data-text ) ;
+	overflow-wrap: anywhere ;
 	padding: 6px 8px ;
 	text-align: left ;
 	vertical-align: top ;
