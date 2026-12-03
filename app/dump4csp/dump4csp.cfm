@@ -478,7 +478,7 @@
 			name,
 		];
 
-		return "(#parts.toList( ' ' )#)";
+		return e( "(#parts.toList( ' ' )#)" );
 
 	}
 

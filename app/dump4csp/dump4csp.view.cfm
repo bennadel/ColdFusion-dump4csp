@@ -16,7 +16,7 @@
 				</figcaption>
 			</cfif>
 
-			<div data-depth="#context.$$depth#" data-type="#renderType#">
+			<div data-depth="#e4a( context.$$depth )#" data-type="#e4a( renderType )#">
 				<cfinclude template="./renderers/#renderType#.cfm" />
 			</div>
 		</figure>
@@ -24,7 +24,7 @@
 	<!--- Nested node rendering is slimmer. --->
 	<cfelse>
 
-		<div data-depth="#context.$$depth#" data-type="#renderType#">
+		<div data-depth="#e4a( context.$$depth )#" data-type="#e4a( renderType )#">
 			<cfinclude template="./renderers/#renderType#.cfm" />
 		</div>
 
