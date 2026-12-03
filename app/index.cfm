@@ -74,7 +74,7 @@
 			display: flex ;
 		}
 		.demo_csp {
-			flex: 1 1 0 ;
+			flex: 2 1 0 ;
 			min-width: 0 ;
 		}
 		.demo_acf {

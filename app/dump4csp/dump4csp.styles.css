@@ -2,31 +2,19 @@
 	Structure and layout.
 
 	Every rule has a CSS specificity of (0,1,0) from the one explicit ".dump4csp" root
-	class. Every other part of the selector(s) is wrapped in :where() so that it adds no
+	class. Every other part of the selector(s) is wrapped in `:where()` so that it adds no
 	additional specificity to the rules.
 */
-.dump4csp {
+.dump4csp:where( figure ) {
 	box-sizing: border-box ;
 	font-family: var( --dump4csp-font-family ) ;
 	font-size: var( --dump4csp-font-size ) ;
 	font-weight: var( --dump4csp-font-weight ) ;
 	line-height: 1.25 ;
 	margin: 1rem 0 ;
-	width: fit-content ;
-
-	/*
-		The following properties aren't strictly needed, but these are properties that a
-		host page commonly has set. And we need to unset them.
-	*/
-	background: none ;
-	border-width: 0 ;
-	font-style: normal ;
-	letter-spacing: normal ;
 	padding: 0 ;
-	text-align: start ;
-	text-transform: none ;
-	white-space: normal ;
-	word-spacing: normal ;
+	text-align: left ;
+	width: fit-content ;
 }
 .dump4csp :where( *, *:before, *:after ) {
 	box-sizing: border-box ;
@@ -43,7 +31,7 @@
 	font-style: normal ;
 	margin: 0 ;
 	padding: 4px 12px ;
-	text-align: start ;
+	text-align: left ;
 	white-space: nowrap ;
 }
 .dump4csp :where( figcaption + div ) {
@@ -51,7 +39,7 @@
 	border-radius: 0 0 4px 4px ;
 	padding: 8px ;
 }
-/* Let the root value grow to fill a box that has been widened by a long label. */
+/* Let the root value expand to fill a box that has a long label. */
 .dump4csp :where( figcaption + div > details ) {
 	width: auto ;
 }
@@ -64,13 +52,13 @@
 	color: var( --_summary-text ) ;
 	cursor: pointer ;
 	display: list-item ;
-	font-weight: bold ;
+	font-weight: 700 ;
 	padding: 6px 8px ;
 	user-select: none ;
 	white-space: nowrap ;
 }
-/* Hide the bottom border on the summary when the child table is empty. */
-.dump4csp :where( details[open]:has( thead, tbody ) > summary ) {
+/* Hide the bottom border on the summary when the child table is populated. */
+.dump4csp :where( details[open]:has( tr ) > summary ) {
 	border-bottom-width: 0 ;
 }
 
@@ -109,8 +97,8 @@
 /*
 	Theme variables.
 
-	Every public variable is defined on the root ".dump4csp" class, wrapped in :where()
-	for zero specificity. This makes it easy for the host page to override the theme.
+	Every public variable is defined on the root ".dump4csp" class, wrapped in `:where()`
+	for zero specificity. This makes it easier for the host page to override the theme.
 */
 :where( .dump4csp ) {
 	--dump4csp-font-family: monospace ;
