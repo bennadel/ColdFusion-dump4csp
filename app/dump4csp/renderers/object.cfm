@@ -38,26 +38,46 @@
 	// given method. We'll use this to differentiate "self" from "inherited" method later.
 	allMethods = arrayMap( javaClass.getMethods(), ( method ) => {
 
-		var parameterTypes = arrayMap(
-			method.getParameterTypes(),
-			( type ) => type.getTypeName()
-		);
-		var exceptionTypes = arrayMap(
-			method.getExceptionTypes(),
-			( type ) => type.getTypeName()
-		);
+		var parameterTypes = arrayMap( method.getParameterTypes(), ( type ) => type.getTypeName() );
+		var parameterList = parameterTypes.toList( ", " );
+		var exceptionTypes = arrayMap( method.getExceptionTypes(), ( type ) => type.getTypeName() );
+		var exceptionList = exceptionTypes.toList( ", " );
+		var name = method.getName();
+		var signature = "#name#(#parameterList#)";
 
 		return {
-			name: method.getName(),
+			signature: signature,
 			className: method.getDeclaringClass().getName(),
-			parameterTypes: parameterTypes,
-			exceptionTypes: exceptionTypes,
+			exceptionList: exceptionList,
 			returnType: method.getReturnType().getTypeName(),
 			isInterface: method.getDeclaringClass().isInterface(),
-			isDefault: method.isDefault(),
 			isStatic: modifier.isStatic( method.getModifiers() ),
 			isBridge: method.isBridge(),
 			isSynthetic: method.isSynthetic(),
+		};
+
+	});
+
+	// Translate the Java constructors into the same data structure that we use for the
+	// methods so that we can render them with the same table.
+	constructorName = javaClass.getSimpleName().len()
+		? javaClass.getSimpleName()
+		: className
+	;
+	allConstructors = arrayMap( javaClass.getConstructors(), ( method ) => {
+
+		var parameterTypes = arrayMap( method.getParameterTypes(), ( type ) => type.getTypeName() );
+		var parameterList = parameterTypes.toList( ", " );
+		var exceptionTypes = arrayMap( method.getExceptionTypes(), ( type ) => type.getTypeName() );
+		var exceptionList = exceptionTypes.toList( ", " );
+		var name = constructorName;
+		var signature = "#name#(#parameterList#)";
+
+		return {
+			signature: signature,
+			exceptionList: exceptionList,
+			returnType: className,
+			isStatic: false,
 		};
 
 	});
@@ -106,7 +126,8 @@
 	// Now that we've translated the Java structures into ColdFusion structures, let's
 	// transform it into data that we can output.
 
-	allMethods.sort(( a, b ) => compareNoCase( a.name, b.name ));
+	allMethods.sort(( a, b ) => compareNoCase( a.signature, b.signature ));
+	allConstructors.sort(( a, b ) => compareNoCase( a.signature, b.signature ));
 	allFields.sort(( a, b ) => compareNoCase( a.name, b.name ));
 
 	// Bridge and synthetic methods are artifacts of the Java compiler and aren't helpful
@@ -196,6 +217,30 @@
 				#e( className )#
 			</td>
 		</tr>
+		<cfif allConstructors.len()>
+			<tr>
+				<th scope="row">
+					Constructors
+				</th>
+				<td>
+					<!---
+						Note: the constructors section is always collapsed on purpose
+						(ignoring the expand attribute of the root dump). Constructors
+						aren't the primary use-case for dumping Java objects.
+					--->
+					<details class="dump4csp_object">
+						<summary id="#dumpID#-constructors">
+							Public Constructors
+						</summary>
+
+						#renderClassMethodsTable(
+							methods = allConstructors,
+							ariaLabelledBy = 'aria-labelledby="#dumpID#-constructors"'
+						)#
+					</details>
+				</td>
+			</tr>
+		</cfif>
 		<cfif classMethods.len()>
 			<tr>
 				<th scope="row">
@@ -311,13 +356,13 @@
 				</cfif>
 			</td>
 			<td>
-				#e( method.name )#(#e( method.parameterTypes.toList( ", ") )#)
+				#e( method.signature )#
 			</td>
 			<td>
 				#e( method.returnType )#
 			</td>
 			<td>
-				#e( method.exceptionTypes.toList( ", " ) )#
+				#e( method.exceptionList )#
 			</td>
 		</tr>
 	</cfloop>
