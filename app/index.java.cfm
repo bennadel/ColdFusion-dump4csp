@@ -14,4 +14,19 @@
 		payload = new java( "java.time.DayOfWeek" ).MONDAY
 	);
 
+	renderDemo(
+		title = "Java-Based Values",
+		payload = getMetadata( echoArgsObject() )
+	);
+
+
+	/**
+	* I return the arguments scope.
+	*/
+	private any function echoArgsObject() {
+
+		return arguments;
+
+	}
+
 </cfscript>

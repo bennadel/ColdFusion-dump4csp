@@ -8,17 +8,29 @@
 	// ------------------------------------------------------------------------------- //
 	// ------------------------------------------------------------------------------- //
 
-	javaClass = context.var.getClass();
+	// Edge case: when you dump out the results of a `getMetadata()` call on a Java-based
+	// value, what you pass-in is a raw `java.lang.Class` instance. Instead of dumping out
+	// this Class instance, the caller almost certainly wants to dump out the class that
+	// this instance represents. The native CFDump tag makes the same assumption.
+	if ( isInstanceOf( context.var, "java.lang.Class" ) ) {
+
+		javaClass = context.var;
+		javaType = "Class";
+
+	} else {
+
+		javaClass = context.var.getClass();
+		// When you create a Java object in ColdFusion, it's an instance of the JavaProxy
+		// until the class has been initialized.
+		javaType = ( getMetadata( context.var ).getName() == "coldfusion.runtime.java.JavaProxy" )
+			? "Class"
+			: "Object"
+		;
+
+	}
+
 	className = javaClass.getName();
 	modifier = new java( "java.lang.reflect.Modifier" );
-
-	// When you create a Java object in ColdFusion, it's an instance of the JavaProxy
-	// until the class has been initialized.
-	metadata = getMetadata( context.var );
-	javaType = ( metadata.getName() == "coldfusion.runtime.java.JavaProxy" )
-		? "Class"
-		: "Object"
-	;
 
 	// Translate the Java methods into consumable ColdFusion data structures. This gathers
 	// all of the methods made available to the given subclass by way of the entire class
