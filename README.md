@@ -92,6 +92,7 @@ The global "variables" are:
 * `--dump4csp-font-family`
 * `--dump4csp-font-size`
 * `--dump4csp-font-weight`
+* `--dump4csp-margin`
 * `--dump4csp-label-background`
 * `--dump4csp-label-text`
 
